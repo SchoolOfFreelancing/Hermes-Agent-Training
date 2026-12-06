@@ -24,7 +24,9 @@
 
 ### 📌 Hands-on Training Overview
 
-**A 2-week, project-based training that turns you into a freelance Hermes Agent Support Specialist. Master installation, deployment, troubleshooting, and integration — then land clients on Upwork, Freelancer, Guru, and direct channels.**
+**Launch a global freelancing career in AI automation with 100% live, freelancer-led training. Over four weeks, deploy Hermes Agent on secured Ubuntu servers, configure Nginx and SSL, integrate Ollama and cloud LLMs, and build Telegram and Discord bots. Turn your work into a portfolio with screenshots and videos, then learn to market your services and pursue high-value projects via freelance marketplaces, LinkedIn, and tech career pages.**
+
+Course page: [schooloffreelancing.com/freelancing-training/hermes-agent-training](https://schooloffreelancing.com/freelancing-training/hermes-agent-training)
 
 ---
 
@@ -34,20 +36,21 @@
 2. [Training Environment](#training-environment)
 3. [Training Price, Duration & Format](#training-price-duration--format)
 4. [Learning Objectives](#learning-objectives)
-5. [Week 1 – Server Setup & Hermes Deployment](#week-1--server-setup--hermes-deployment)
-6. [Week 2 – Production Hardening & Freelancing](#week-2--production-hardening--freelancing)
-7. [Capstone Project](#capstone-project)
-8. [Instructor Notes](#instructor-notes)
-9. [Student Workbook Structure](#student-workbook-structure)
-10. [FAQs](#faqs)
+5. [Week 1 – Learn](#week-1--learn-sessions-15)
+6. [Week 2 – Build](#week-2--build-sessions-610)
+7. [Week 3 – Package](#week-3--package-sessions-1115)
+8. [Week 4 – Earn](#week-4--earn-sessions-1620)
+9. [Capstone Project](#capstone-project)
+10. [Student Workbook Structure](#student-workbook-structure)
+11. [FAQs](#faqs)
 
 ---
 
 ## Objective
 
-Enable participants to become professional freelancers who can confidently deliver Hermes Agent services — installation, deployment, customization, troubleshooting, maintenance, integration, migration, and consulting — and sell those services on Upwork, Freelancer.com, Guru.com, LinkedIn, and direct-client channels.
+Enable participants to become professional freelancers who can confidently deliver Hermes Agent services — installation, deployment, customization, troubleshooting, maintenance, integration, migration, and consulting — and sell those services through freelance marketplaces, LinkedIn, and tech company career pages.
 
-This is a **project-based course, not a theory course**. Every lesson pairs concepts with a real lab performed on a live production server.
+This is a **project-based course, not a theory course**. Every session pairs concepts with a real lab performed on a live production server.
 
 ---
 
@@ -58,23 +61,25 @@ All work is done in a **real production environment**, not a sandbox.
 **Training Prerequisites**
 - DigitalOcean: Ubuntu Linux Server (24.04 or 26.04 LTS recommended)
 - Domain: Any domain or subdomain will work
-- Freelance Marketplace: Verified Upwork · Guru · Freelancer account
-- Land Direct Clients: LinkedIn and YouTube account
-- Rigorous: Patience and concentration required during all sessions
+- Freelance Marketplace: Verified Upwork · Guru · Freelancer profiles
+- Patience, concentration, and active participation during all sessions
 
 **Connectivity**
-- Portable messaging device for 24/7 client communication
-- Reliable fiber-optic internet for uninterrupted sessions
+- Portable messaging device for client communication
+- Reliable fiber-optic internet for uninterrupted live sessions
+
+See the [Training Rules](https://schooloffreelancing.com/legal/training-rules).
 
 ---
 
 ## Training Price, Duration & Format
 
-- **Fee:** $250
-- **Duration:** 2 weeks
-- **Schedule:** 5 training days/week, 20 hours total
-- **Session length:** 2 hours (hands-on)
-- **Marketplace:** Upwork · Guru · Freelancer
+- **Fee:** $149 USD, one-time
+- **Duration:** 4 weeks
+- **Schedule:** 5 live sessions per week, 20 sessions, 20 training hours
+- **Format:** 100% live, freelancer-led, online. No recorded lectures
+- **Level:** Intermediate to Advanced
+- **Refunds:** see the [Refund Policy](https://schooloffreelancing.com/legal/refund-policy)
 
 ---
 
@@ -84,85 +89,98 @@ By course completion, participants will be able to:
 
 - Provision and secure an Ubuntu server on DigitalOcean
 - Configure DNS records and domains/subdomains
-- Install and configure Hermes Agent from source, incl. dashboard
-- Configure AI providers (OpenAI, Ollama, Gemini, Anthropic, OpenRouter)
-- Build Skills, enable Memory, integrate MCP servers/tools
-- Configure Telegram/Slack/Discord/Email integrations
-- Secure deployments with NGINX, HTTPS, Certbot, UFW, fail2ban
+- Install and configure Hermes Agent from source or Docker
+- Connect Ollama local models and cloud LLM APIs
+- Configure skills, persistent memory, and MCP server integrations
+- Connect Telegram and Discord bots with webhooks and cron jobs
+- Secure deployments with Nginx, HTTPS, Certbot, UFW, and Fail2ban
 - Run Hermes as a systemd service with auto-restart
-- Monitor logs, troubleshoot issues, back up/restore/upgrade
+- Automate backups and manage logs
 - Package and sell Hermes Agent services as a freelancer
 
 ---
 
-## Week 1 – Server Setup & Hermes Deployment
+## Week 1 – Learn (Sessions 1–5)
 
-**Goal:** A secured, HTTPS-enabled server running a fully functional Hermes Agent instance with a provider, Skill, and Memory configured.
+**Goal:** A secured, HTTPS-enabled Ubuntu VPS with Hermes Agent installed.
 
-### Day 1 — Server Provisioning & Linux Hardening
-- **Objectives:** Create/access droplet; non-root sudo user; UFW; fail2ban
-- **Lab:** Generate an SSH key pair, create an Ubuntu 24.04 LTS droplet (min 2GB RAM), create a non-root sudo user, allow SSH/web ports in UFW before enabling it, install fail2ban
-- **Assignment:** Firewall status output + non-root user proof
-- **Troubleshooting:** Locked out after UFW enable → always allow SSH *before* enabling; connection timeout → check DO firewall
+### Session 1 — Server & DNS Foundations
+- DigitalOcean droplet setup, SSH keys, and domain DNS configuration
 
-### Day 2 — DNS, NGINX & HTTPS
-- **Objectives:** Point domain to droplet; reverse proxy stub; issue SSL cert
-- **Lab:** Create an A record to the droplet IP and verify propagation, install NGINX with a reverse proxy site config, install Certbot and issue an HTTPS cert
-- **Assignment:** Working DNS lookup + site responding over valid HTTPS
-- **Troubleshooting:** DNS not resolving → propagation delay vs wrong record type; Certbot fails → port 80 closed or DNS not propagated
+### Session 2 — Linux Security Hardening
+- Ubuntu server hardening, UFW firewall configuration, and user roles
 
-### Day 3 — Hermes Agent Source Install & Dashboard
-- **Objectives:** Clone/build/run Hermes from source; install dashboard; connect to reverse proxy
-- **Lab:** Clone the repo, install dependencies, configure environment file, start the agent, point NGINX at it, set dashboard admin auth
-- **Assignment:** Terminal output of successful startup + dashboard login screenshot over HTTPS
-- **Troubleshooting:** Dependency conflicts → pin Python version; port in use → stop conflicting process
+### Session 3 — Web Server Setup
+- Nginx reverse proxy installation and basic server block configuration
 
-### Day 4 — AI Providers, Skills, Memory & MCP
-- **Objectives:** Configure Ollama (local) + one cloud provider; build a custom Skill; enable Memory; register an MCP tool
-- **Lab:** Pull a local model via Ollama and set it as a provider, configure a cloud AI provider, build a simple Skill (e.g. weather lookup), enable Memory backend, register an MCP tool
-- **Assignment:** Successful test conversation using both providers + working Skill demo
-- **Troubleshooting:** Provider timeout → check API key env var and outbound firewall rules
+### Session 4 — Domain SSL Security
+- Certbot / Let's Encrypt SSL setup, HTTPS enforcement, and live testing
 
-### Day 5 — systemd Service & Week 1 Assessment
-- **Objectives:** Run Hermes as a managed systemd service with auto-restart on boot/failure
-- **Lab:** Write and enable a systemd unit under a dedicated user; kill the process manually and confirm auto-restart
-- **Weekly Assessment:** 10 MCQs (Linux, DNS, NGINX, systemd, providers, Skills, MCP) + live lab check of running HTTPS Hermes instance with provider, Skill, and Memory
-
-**Mini Project (Week 1):** A fully deployed, HTTPS-secured Hermes Agent instance with provider, Skill, and Memory — running as a systemd service.
+### Session 5 — Hermes Agent Installation
+- Source or Docker installation, environment configuration, and API key setup
 
 ---
 
-## Week 2 – Production Hardening & Freelancing
+## Week 2 – Build (Sessions 6–10)
 
-**Goal:** A hardened, monitored, integrated, client-ready Hermes deployment — plus a freelance profile and pricing package ready to publish.
+**Goal:** Hermes Agent connected to Ollama and cloud LLMs, running as a hardened systemd service with Telegram and Discord bots.
 
-### Day 6 — Security Hardening & Backup/Restore
-- **Objectives:** Harden NGINX (headers, rate limiting); automate cert renewal; back up/restore/upgrade
-- **Lab:** Add security headers (X-Frame-Options, X-Content-Type-Options, HSTS), confirm cert auto-renewal, archive config/data directories, simulate failure, restore from backup, perform a version upgrade
-- **Assignment:** Hardened NGINX config + before/after proof of a successful restore
+### Session 6 — AI Engine Integration
+- Connecting Hermes Agent to Ollama local models and cloud LLM APIs
 
-### Day 7 — Logging, Monitoring & Chat Integration
-- **Objectives:** Monitor logs/resource usage; add Telegram/Slack/Discord/Email as an upsell integration
-- **Lab:** Tail service logs under simulated load, configure a chosen platform's bot credentials, enable the channel, restart the service
-- **Assignment:** Log excerpt with a triggered error + root-cause note; proof of working integration
-- **Troubleshooting:** High memory → check Memory backend size limits; webhook not firing → check bot token, HTTPS webhook URL, firewall
+### Session 7 — Core Features Setup
+- Configuring skills, persistent memory, and MCP server integrations
 
-### Day 8 — Troubleshooting Lab & Week 2 Technical Assessment
-- **Objectives:** Diagnose and fix seeded failures (bad config, expired cert, wrong provider key, systemd misconfig, NGINX 502)
-- **Timed Lab:** Instructor injects 3 faults; participant diagnoses and fixes within 45 minutes
-- **Quiz:** 10 MCQs on production ops
+### Session 8 — Daemonization
+- systemd service setup, process management, and auto-restart policies
 
-### Day 9 — Marketplace Profile, Pricing & Proposals
-- **Objectives:** Build an Upwork/Freelancer/Guru profile as a "Hermes Agent Deployment & Support Specialist"; value-based pricing; winning proposals
-- **Activities:** Write headline/overview/skills list using Week 1–2 projects as portfolio; draft 3 tiered packages (Basic Install / Full Deployment / Managed Support); write 2 real job proposals; run a mock client interview
-- **Assignment:** Completed profile draft + pricing sheet + 2 proposals
+### Session 9 — Production Hardening
+- Fail2ban installation, automated backup scripts, and log management
 
-### Day 10 — Scoping, Handover & Capstone Presentation
-- **Objectives:** Write a Statement of Work and SLA; package a client handover deliverable; present the capstone
-- **Activities:** Draft an SOW/SLA for a sample "Deploy Hermes Agent with Telegram integration" project; prepare a client-facing handover document; present the capstone (15 min) to instructor + peers
-- **Weekly Assessment:** Peer-reviewed mock client proposal + handover package + capstone demo
+### Session 10 — Bot Integrations
+- Telegram and Discord bot connections, webhook configuration, and cron jobs
 
-**Mini Project (Week 2):** A hardened, monitored, integrated production deployment, plus a freelancer profile, pricing sheet, SOW/SLA, and handover package ready to publish.
+---
+
+## Week 3 – Package (Sessions 11–15)
+
+**Goal:** Advanced automations, a public GitHub portfolio, and marketplace profiles that show clients what you can deploy.
+
+### Session 11 — Advanced Automations
+- Building custom tools, workflow pipelines, and live agent testing
+
+### Session 12 — Portfolio Repository Build
+- Structuring a public GitHub repository to showcase production work
+
+### Session 13 — Service Packaging
+- Defining Hermes Agent freelance packages, scope, and pricing models
+
+### Session 14 — Upwork Profile Setup
+- Writing an effective Upwork profile, bio, and portfolio links
+
+### Session 15 — Freelancer Marketplace Profiles
+- Setting up Guru, Freelancer.com, and alternative platform profiles
+
+---
+
+## Week 4 – Earn (Sessions 16–20)
+
+**Goal:** Marketing content, proposals, client onboarding and delivery, and a capstone review.
+
+### Session 16 — Content Strategy
+- Creating Hermes Agent service showcase videos for technical marketing
+
+### Session 17 — Social Lead Generation
+- Creating LinkedIn content, social posts, and direct outreach workflows
+
+### Session 18 — Bidding & Proposal Strategy
+- Search filters, proposal writing, and practical application workflows
+
+### Session 19 — Client Onboarding & Delivery
+- Scope-setting, client communication, milestone delivery, and invoicing
+
+### Session 20 — Capstone Review & Live Q&A
+- Client troubleshooting scenario, portfolio review, testimonial guidance, and program wrap-up
 
 ---
 
@@ -170,31 +188,17 @@ By course completion, participants will be able to:
 
 **Deliverable:** End-to-end Hermes Agent deployment for a simulated client, including:
 
-1. VPS provisioning (DigitalOcean, Ubuntu 24.04)
+1. VPS provisioning (DigitalOcean, Ubuntu)
 2. Domain/subdomain configuration
-3. HTTPS setup (NGINX + Certbot)
-4. Hermes Agent installation from source
+3. HTTPS setup (Nginx + Certbot)
+4. Hermes Agent installation
 5. At least one AI provider integrated (cloud or local)
-6. At least one Skill and Memory configured
-7. At least one chat-platform integration (Telegram/Slack/Discord/Email)
-8. Security hardening (UFW, fail2ban, NGINX headers)
+6. At least one skill and persistent memory configured
+7. At least one chat-platform integration (Telegram or Discord)
+8. Security hardening (UFW, Fail2ban)
 9. systemd service with auto-restart
-10. Full documentation (README, runbook, backup/restore procedure)
-11. Client handover package (SOW, SLA, maintenance plan)
-12. Live demo/presentation to instructor + peers (15 minutes)
-
-**Grading:** Pass requires all 12 items present and functional; distinction requires clean documentation and a polished client-ready presentation.
-
----
-
-## Instructor Notes
-
-- Enforce **"own server, own domain"** from Day 1 — no shared sandboxes.
-- Seed intentional faults on Day 8 (bad NGINX config, expired token, wrong systemd path) to build genuine debugging reflexes.
-- Both weeks end with a **graded live check** on the participant's actual running server, not a slide review.
-- Day 9 mock client interview should be run by instructor or peer acting as a skeptical client — reward participants who ask clarifying scoping questions before quoting price.
-- Maintain a shared repo of proposal templates, SOW/SLA templates, and pricing sheets for participants to fork and customize.
-- Encourage participants to record their capstone demo — it becomes portfolio/marketing content for their freelance profile and YouTube/LinkedIn presence.
+10. Documentation and backup procedure
+11. Live demo and review (Session 20)
 
 ---
 
@@ -202,10 +206,10 @@ By course completion, participants will be able to:
 
 Each participant maintains a workbook (repo or document) with:
 
-1. `/week1-server-hermes/` — commands run, screenshots, DNS records, UFW/Certbot proof, provider/Skill/Memory configs (secrets redacted)
-2. `/week2-production-freelance/` — hardened NGINX config, systemd unit, backup logs, fault-fix write-ups, profile draft, pricing sheet, SOW/SLA
-3. `/capstone/` — full documentation, runbook, handover package, demo recording link
-4. `/notes/` — daily reflections and troubleshooting log (personal knowledge base for future client work)
+1. `/week1-learn/` — commands run, screenshots, DNS records, UFW/Certbot proof
+2. `/week2-build/` — provider, skill, and memory configs (secrets redacted), systemd unit, bot setup
+3. `/week3-package/` — automations, portfolio repository, marketplace profile drafts
+4. `/week4-earn/` — proposals, outreach, onboarding notes, capstone documentation and demo link
 
 This workbook doubles as the participant's **portfolio evidence** for marketplace profiles and client pitches.
 
@@ -220,22 +224,22 @@ A self-hosted AI agent platform. Training covers installation, configuration, an
 
 <details>
 <summary><b>Do I need coding experience?</b></summary>
-No. Basic Linux command-line familiarity is enough to start.
+No heavy coding, but the course is Intermediate to Advanced level: you should be comfortable with the Linux command line and have a DigitalOcean VPS and a domain or subdomain ready.
 </details>
 
 <details>
 <summary><b>How long is the course?</b></summary>
-2 weeks, 10 sessions, 20 hours total, at 2 hours/day.
+4 weeks, 20 live sessions (5 per week), 20 training hours, $149 one-time.
 </details>
 
 <details>
 <summary><b>What will I be able to do after completing it?</b></summary>
-Deploy, configure, and support Hermes Agent for freelance clients, including troubleshooting and Upwork-ready delivery.
+Deploy, configure, and support Hermes Agent for freelance clients, including troubleshooting and marketplace-ready delivery.
 </details>
 
 <details>
 <summary><b>What is Guaranteed Minimum Income (GMI)?</b></summary>
-School of Freelancing's Guaranteed Minimum Income (GMI) ensures eligible trainees earn a minimum income after completing the program by following our guidelines.
+GMI is available only to students with perfect attendance and active participation who also buy the bids/connects needed to apply for projects. See the [Training Rules](https://schooloffreelancing.com/legal/training-rules).
 </details>
 
 <details>
