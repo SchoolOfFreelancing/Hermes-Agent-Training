@@ -238,11 +238,6 @@ Deploy, configure, and support Hermes Agent for freelance clients, including tro
 </details>
 
 <details>
-<summary><b>What is Guaranteed Minimum Income (GMI)?</b></summary>
-GMI is available only to students with perfect attendance and active participation who also buy the bids/connects needed to apply for projects. See the [Training Rules](https://schooloffreelancing.com/legal/training-rules).
-</details>
-
-<details>
 <summary><b>What is Credential Verification Support?</b></summary>
 School of Freelancing offers Credential Verification Support — if any organization wants to confirm a student's training, they can verify your credentials directly with us.
 </details>
